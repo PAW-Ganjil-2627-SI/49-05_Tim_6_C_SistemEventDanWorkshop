@@ -21,11 +21,11 @@
         </div>
     @endif
 
-    <div class="card shadow-sm">
-        <div class="card-header bg-success text-white">
-            <h4 class="mb-0">Formulir Tambah Peserta</h4>
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0 fw-semibold">Formulir Tambah Peserta</h5>
         </div>
-        <div class="card-body">
+        <div class="card-body p-4">
             
             {{-- Form action diarahkan ke route pendaftaran.store dengan method POST --}}
             <form action="{{ route('pendaftaran.store') }}" method="POST">
@@ -46,14 +46,14 @@
                     <input type="tel" class="form-control" id="nomor_kontak" name="nomor_kontak" value="{{ old('nomor_kontak') }}" placeholder="08xxxxxxxxxx" required>
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label for="email_aktif" class="form-label">Email Aktif</label>
                     <input type="email" class="form-control" id="email_aktif" name="email_aktif" value="{{ old('email_aktif') }}" placeholder="nama@email.com" required>
                 </div>
 
                 <div class="d-flex justify-content-between">
                     <a href="{{ route('pendaftaran.daftar') }}" class="btn btn-secondary">Kembali ke Daftar</a>
-                    <button type="submit" class="btn btn-success">Simpan Data</button>
+                    <button type="submit" class="btn btn-primary">Simpan Data</button>
                 </div>
             </form>
         </div>

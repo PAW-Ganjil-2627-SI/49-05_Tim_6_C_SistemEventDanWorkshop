@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -23,8 +23,8 @@
     @endif
 
     <div class="card shadow-sm border-0">
-        <div class="card-header bg-warning text-dark py-3">
-            <h4 class="mb-0 fs-5 fw-bold">Formulir Edit Peserta</h4>
+        <div class="card-header bg-primary text-white py-3">
+            <h4 class="mb-0 fs-5 fw-semibold">Formulir Edit Peserta</h4>
         </div>
         <div class="card-body p-4">
             {{-- Form action diarahkan ke route pendaftaran.update dengan method PUT --}}
@@ -47,14 +47,14 @@
                     <input type="tel" class="form-control" id="nomor_kontak" name="nomor_kontak" value="{{ old('nomor_kontak', $pendaftaran->nomor_kontak) }}" required>
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label for="email_aktif" class="form-label fw-semibold">Email Aktif</label>
                     <input type="email" class="form-control" id="email_aktif" name="email_aktif" value="{{ old('email_aktif', $pendaftaran->email_aktif) }}" required>
                 </div>
 
                 <div class="d-flex justify-content-between pt-2">
                     <a href="{{ route('pendaftaran.daftar') }}" class="btn btn-secondary px-4">Batal</a>
-                    <button type="submit" class="btn btn-warning px-4 fw-bold">Update Data</button>
+                    <button type="submit" class="btn btn-primary px-4">Update Data</button>
                 </div>
             </form>
         </div>

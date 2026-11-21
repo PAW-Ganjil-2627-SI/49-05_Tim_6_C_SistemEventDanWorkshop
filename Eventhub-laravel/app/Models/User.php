@@ -14,7 +14,7 @@ class User extends Authenticatable
     protected $fillable = [
         'username',
         'password',
-        'role', // Pastikan 'role' sudah ada di sini[cite: 7]
+        'role', 
     ];
 
     protected $hidden = [
@@ -29,9 +29,7 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * Method hasRole untuk memeriksa peran user (Sesuai Langkah 2.2 Modul Tugas)[cite: 7]
-     */
+
     public function hasRole(...$roles): bool
     {
         return in_array($this->role, $roles, true);
