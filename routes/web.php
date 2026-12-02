@@ -1,13 +1,18 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CuacaEventController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\TiketController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CuacaController;
 
-// Publik: boleh dibuka tanpa login (melihat daftar speaker & tiket)
-Route::get('/', [SpeakerController::class, 'index'])->name('home');
+// Publik: boleh dibuka tanpa login (melihat daftar event, speaker & tiket)
+Route::get('/', [EventController::class, 'index'])->name('home');
+Route::get('/event', [EventController::class, 'index'])->name('event.index');
+Route::get('/cuaca-event', [CuacaEventController::class, 'index'])->name('cuaca.event');
 Route::get('/daftar-speaker', [SpeakerController::class, 'index'])->name('speaker.index');
 Route::get('/tiket', [TiketController::class, 'daftar'])->name('tiket.daftar');
 
@@ -20,6 +25,9 @@ Route::get('/tes-koneksi', function () {
     }
 })->withoutMiddleware('web');
 
+//biar bisa login tanpa authenticator
+Route::get('/cuaca', [CuacaController::class, 'index']);
+
 // Hanya untuk yang BELUM login (halaman login)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -29,6 +37,29 @@ Route::middleware('guest')->group(function () {
 // Hanya untuk yang SUDAH login
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Dibatasi berdasarkan peran & Policy (admin & panitia: tambah & edit/update event)
+    Route::middleware('role:admin,panitia')->group(function () {
+        Route::get('/event/tambah', [EventController::class, 'create'])
+            ->can('create', \App\Models\Event::class)
+            ->name('event.create');
+        Route::post('/event', [EventController::class, 'store'])
+            ->can('create', \App\Models\Event::class)
+            ->name('event.store');
+
+        Route::get('/event/{event}/edit', [EventController::class, 'edit'])
+            ->can('update', 'event')
+            ->name('event.edit');
+        Route::put('/event/{event}', [EventController::class, 'update'])
+            ->can('update', 'event')
+            ->name('event.update');
+    });
+
+    // Khusus admin: hapus data event
+    Route::delete('/event/{event}', [EventController::class, 'destroy'])
+        ->can('delete', 'event')
+        ->name('event.destroy')
+        ->middleware('role:admin');
 
     // Dibatasi berdasarkan peran & Policy (admin & panitia: tambah & edit/update speaker)
     Route::middleware('role:admin,panitia')->group(function () {

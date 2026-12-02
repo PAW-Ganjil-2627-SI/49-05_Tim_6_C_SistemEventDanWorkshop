@@ -30,8 +30,9 @@
 
     <nav class="navbar navbar-expand-lg navbar-slate shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('speaker.index') }}">Sistem Event &amp; Workshop</a>
+            <a class="navbar-brand fw-bold" href="{{ route('event.index') }}">Sistem Event &amp; Workshop</a>
             <div class="d-flex gap-2">
+                <a class="btn btn-outline-light btn-sm" href="{{ route('event.index') }}">Daftar Event</a>
                 <a class="btn btn-outline-light btn-sm" href="{{ route('speaker.index') }}">Daftar Pembicara</a>
                 <a class="btn btn-outline-light btn-sm" href="{{ route('tiket.daftar') }}">Daftar Tiket</a>
             </div>

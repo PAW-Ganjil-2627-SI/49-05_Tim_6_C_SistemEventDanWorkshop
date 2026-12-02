@@ -42,7 +42,10 @@
                 {{ $exception->getMessage() ?: 'Anda tidak memiliki hak akses.' }}
             </p>
             <div class="d-flex justify-content-center gap-2 flex-wrap">
-                <a href="{{ route('speaker.index') }}" class="btn btn-blue px-4 py-2 fw-semibold">
+                <a href="{{ route('event.index') }}" class="btn btn-blue px-4 py-2 fw-semibold">
+                    Daftar Event
+                </a>
+                <a href="{{ route('speaker.index') }}" class="btn btn-outline-secondary px-4 py-2 fw-semibold">
                     Daftar Pembicara
                 </a>
                 <a href="{{ route('tiket.daftar') }}" class="btn btn-outline-secondary px-4 py-2 fw-semibold">
