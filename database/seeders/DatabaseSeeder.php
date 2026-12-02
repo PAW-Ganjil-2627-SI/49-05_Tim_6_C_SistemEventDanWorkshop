@@ -21,12 +21,6 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['username' => 'admin'],
             [
-                'password' => Hash::make('password'),
-    public function run(): void
-    {
-        User::updateOrCreate(
-            ['username' => 'admin'],
-            [
                 'password' => Hash::make('admin123'),
                 'role' => 'admin',
             ]
@@ -39,6 +33,7 @@ class DatabaseSeeder extends Seeder
                 'role' => 'panitia',
             ]
         );
+
         User::firstOrCreate(
             ['username' => 'petugas'],
             [
@@ -46,6 +41,5 @@ class DatabaseSeeder extends Seeder
                 'role' => 'petugas',
             ]
         );
-        
     }
 }

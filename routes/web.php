@@ -2,12 +2,14 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SpeakerController;
+use App\Http\Controllers\TiketController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
-// Publik: boleh dibuka tanpa login (hanya melihat daftar speaker)
+// Publik: boleh dibuka tanpa login (melihat daftar speaker & tiket)
 Route::get('/', [SpeakerController::class, 'index'])->name('home');
 Route::get('/daftar-speaker', [SpeakerController::class, 'index'])->name('speaker.index');
+Route::get('/tiket', [TiketController::class, 'daftar'])->name('tiket.daftar');
 
 Route::get('/tes-koneksi', function () {
     try {
@@ -28,7 +30,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Dibatasi berdasarkan peran & Policy (admin & panitia: tambah & edit/update)
+    // Dibatasi berdasarkan peran & Policy (admin & panitia: tambah & edit/update speaker)
     Route::middleware('role:admin,panitia')->group(function () {
         Route::get('/tambah-speaker', [SpeakerController::class, 'create'])
             ->can('create', \App\Models\Speaker::class)
@@ -50,35 +52,20 @@ Route::middleware('auth')->group(function () {
         ->can('delete', 'speaker')
         ->name('speaker.destroy')
         ->middleware('role:admin');
+
+    // Dibatasi berdasarkan peran & Policy (admin & petugas: kelola tiket)
+    Route::middleware('role:admin,petugas')->group(function () {
+        Route::get('/tiket/tambah', [TiketController::class, 'index'])->name('tiket.index');
+        Route::post('/tiket', [TiketController::class, 'store'])->name('tiket.store');
+
+        Route::get('/tiket/{tiket}/edit', [TiketController::class, 'edit'])
+            ->name('tiket.edit')
+            ->can('update', 'tiket');
+
+        Route::put('/tiket/{id}', [TiketController::class, 'update'])->name('tiket.update');
+
+        Route::delete('/tiket/{id}', [TiketController::class, 'destroy'])
+            ->name('tiket.destroy')
+            ->can('hapus-tiket');
+    });
 });
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
-
-Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::get('/tiket', [\App\Http\Controllers\TiketController::class, 'daftar'])->name('tiket.daftar');
-
-Route::get('/tiket/tambah', [\App\Http\Controllers\TiketController::class, 'index'])->name('tiket.index') ->middleware(['auth', 'role:admin,petugas']);
-
-Route::post('/tiket', [\App\Http\Controllers\TiketController::class, 'store'])->name('tiket.store') ->middleware(['auth', 'role:admin,petugas']);
-
-Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
-    Route::get('/tiket/{tiket}/edit', [\App\Http\Controllers\TiketController::class, 'edit'])
-    ->name('tiket.edit')
-    ->can('update', 'tiket');
-
-    Route::put('/tiket/{id}', [\App\Http\Controllers\TiketController::class, 'update'])->name('tiket.update');
-
-    Route::delete('/tiket/{id}', [\App\Http\Controllers\TiketController::class, 'destroy'])
-    ->name('tiket.destroy')
-    ->can('hapus-tiket');
-});
-
-Route::get('/login', [\App\Http\Controllers\AuthController::class, 'showLogin'])->name('login');
-
-Route::post('/login', [\App\Http\Controllers\AuthController::class, 'login'])->name('login.process');
-
-Route::post('/logout', [\App\Http\Controllers\AuthController::class, 'logout'])->name('logout');

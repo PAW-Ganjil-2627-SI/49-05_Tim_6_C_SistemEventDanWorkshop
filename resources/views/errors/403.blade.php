@@ -41,20 +41,15 @@
             <p class="text-muted mb-4">
                 {{ $exception->getMessage() ?: 'Anda tidak memiliki hak akses.' }}
             </p>
-            <a href="{{ route('speaker.index') }}" class="btn btn-blue px-4 py-2 fw-semibold">
-                Kembali ke Daftar Pembicara
-            </a>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <a href="{{ route('speaker.index') }}" class="btn btn-blue px-4 py-2 fw-semibold">
+                    Daftar Pembicara
+                </a>
+                <a href="{{ route('tiket.daftar') }}" class="btn btn-outline-secondary px-4 py-2 fw-semibold">
+                    Daftar Tiket
+                </a>
+            </div>
         </div>
     </main>
-</head>
-<body>
-    <div class="container text-center mt-5">
-        <h1 class="display-1">403</h1>
-        <h2>Akses Ditolak</h2>
-        <p>Anda tidak memiliki izin untuk mengakses halaman ini.</p>
-        <a href="{{ route('tiket.daftar') }}" class="btn btn-primary">
-            Kembali ke Daftar Tiket
-        </a>
-    </div>
 </body>
 </html>

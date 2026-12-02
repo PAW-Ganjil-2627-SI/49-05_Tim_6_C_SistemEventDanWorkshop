@@ -30,7 +30,11 @@
 
     <nav class="navbar navbar-expand-lg navbar-slate shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">SpeakerHub</a>
+            <a class="navbar-brand fw-bold" href="{{ route('speaker.index') }}">Sistem Event &amp; Workshop</a>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-light btn-sm" href="{{ route('speaker.index') }}">Daftar Pembicara</a>
+                <a class="btn btn-outline-light btn-sm" href="{{ route('tiket.daftar') }}">Daftar Tiket</a>
+            </div>
         </div>
     </nav>
 
@@ -39,7 +43,7 @@
             <div class="row justify-content-center">
                 <div class="col-md-6 col-lg-4">
                     <div class="form-card">
-                        <h2 class="h4 fw-bold mb-3 border-bottom pb-2" style="color: #1e293b;">Login SpeakerHub</h2>
+                        <h2 class="h4 fw-bold mb-3 border-bottom pb-2" style="color: #1e293b;">Login</h2>
 
                         @if ($errors->any())
                             <div class="alert alert-danger">{{ $errors->first() }}</div>
@@ -51,7 +55,7 @@
 
                         <form action="{{ route('login.proses') }}" method="POST">
                             @csrf
-                            
+
                             <div class="mb-3">
                                 <label for="username" class="form-label fw-semibold">Username</label>
                                 <input type="text" class="form-control" id="username" name="username" value="{{ old('username') }}" required autofocus>
@@ -63,7 +67,7 @@
                             </div>
 
                             <div class="form-check mb-4">
-                                <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                                <input class="form-check-input" type="checkbox" id="remember" name="remember" value="1">
                                 <label class="form-check-label" for="remember">Ingat saya</label>
                             </div>
 
@@ -74,89 +78,6 @@
             </div>
         </div>
     </section>
-    <title>Sistem Pengelolaan Event & Workshop - Tiket & Kategori - Login</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
-</head>
-<body>
-
-    <nav class="navbar navbar-dark bg-primary mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="{{ route('tiket.daftar') }}">
-                Sistem Pengelolaan Event & Workshop - Tiket & Kategori
-            </a>
-
-            <a class="btn btn-outline-light" href="{{ route('tiket.daftar') }}">
-                Kembali ke Daftar
-            </a>
-        </div>
-    </nav>
-
-    <div class="container mt-5">
-        <div class="form-box">
-
-            <h2 class="mb-4 text-center">Login Admin</h2>
-
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    {{ $errors->first() }}
-                </div>
-            @endif
-
-            <form action="{{ route('login.process') }}" method="POST">
-                @csrf
-
-                <div class="mb-3">
-                    <label for="username" class="form-label">
-                        Username
-                    </label>
-
-                    <input
-                        type="text"
-                        class="form-control"
-                        id="username"
-                        name="username"
-                        value="{{ old('username') }}"
-                        required
-                    >
-                </div>
-
-                <div class="mb-3">
-                    <label for="password" class="form-label">
-                        Password
-                    </label>
-
-                    <input
-                        type="password"
-                        class="form-control"
-                        id="password"
-                        name="password"
-                        required
-                    >
-                </div>
-
-                <div class="form-check mb-3">
-                    <input
-                        type="checkbox"
-                        class="form-check-input"
-                        id="remember"
-                        name="remember"
-                        value="1"
-                    >
-
-                    <label class="form-check-label" for="remember">
-                        Ingat Saya
-                    </label>
-                </div>
-
-                <button type="submit" class="btn btn-primary w-100">
-                    Login
-                </button>
-            </form>
-
-        </div>
-    </div>
 
 </body>
 </html>
