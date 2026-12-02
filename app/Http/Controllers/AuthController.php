@@ -7,52 +7,46 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function showLogin()
+    /**
+     * Menampilkan halaman form login.
+     */
+public function showLogin()
     {
- Erlinda
+        // Jika user sudah login, langsung alihkan ke halaman daftar peserta
         if (Auth::check()) {
-            return redirect()->route('speaker.index');
+            return redirect()->route('pendaftaran.daftar');
         }
         
-=======
- main
         return view('auth.login');
     }
-
+    /**
+     * Memproses permintaan login dari pengguna.
+     */
     public function login(Request $request)
     {
+        // 1. Validasi input dari form
         $credentials = $request->validate([
- Erlinda
             'username' => ['required', 'string'],
-            'password' => ['required', 'string']
-            'username' => 'required|string',
-            'password' => 'required|string',
-main
+            'password' => ['required', 'string'],
         ]);
 
+        // 2. Cek kecocokan data dengan database menggunakan Auth::attempt
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
- Erlinda
-            return redirect()->intended(route('speaker.index'))
-                ->with('success', 'Selamat datang, ' . Auth::user()->username . '!');
+            return redirect()->intended(route('pendaftaran.daftar'))
+                ->with('success', 'Selamat datang kembali, ' . Auth::user()->username . '!');
         }
 
+        // 3. Jika gagal, kembalikan ke halaman login dengan pesan error
         return back()->withErrors([
-            'username' => 'Username atau password salah.',
+            'username' => 'Username atau password yang Anda masukkan salah.',
         ])->onlyInput('username');
-
-            return redirect()
-                ->route('tiket.daftar')
-                ->with('success', 'Selamat datang, ' . Auth::user()->username . '!');
-        }
-
-        return back()
-            ->withErrors(['username' => 'Username atau password salah.'])
-            ->onlyInput('username');
- main
     }
 
+    /**
+     * Memproses logout pengguna.
+     */
     public function logout(Request $request)
     {
         Auth::logout();
@@ -60,14 +54,6 @@ main
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
- Erlinda
-        return redirect('/login')->with('success', 'Anda berhasil logout.');
+        return redirect()->route('pendaftaran.daftar')->with('success', 'Anda telah berhasil logout.');
     }
 }
-
-        return redirect()
-            ->route('tiket.daftar')
-            ->with('success', 'Anda berhasil logout.');
-    }
-}
- main
