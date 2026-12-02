@@ -23,6 +23,9 @@
                     Tambah Tiket Baru
                 </a>
 
+                <a href="/daftar-speaker" class="btn btn-outline-light btn-sm me-2">Modul Speaker</a>
+                <a href="/kurs" class="btn btn-outline-light btn-sm me-2">Info Kurs</a>
+
                 @auth
                     <span class="text-white">
                         {{ Auth::user()->username }}
