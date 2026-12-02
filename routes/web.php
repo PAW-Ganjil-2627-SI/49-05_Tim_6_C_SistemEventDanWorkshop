@@ -5,6 +5,9 @@ use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\TiketController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SpeakerExternalController;
+
+Route::get('/external', [SpeakerExternalController::class, 'index']);
 
 // Publik: boleh dibuka tanpa login (melihat daftar speaker & tiket)
 Route::get('/', [SpeakerController::class, 'index'])->name('home');
