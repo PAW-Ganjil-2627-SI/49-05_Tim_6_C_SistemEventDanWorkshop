@@ -5,6 +5,7 @@ use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\TiketController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\KursController;
 
 // Publik: boleh dibuka tanpa login (melihat daftar speaker & tiket)
 Route::get('/', [SpeakerController::class, 'index'])->name('home');
@@ -67,5 +68,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('/tiket/{id}', [TiketController::class, 'destroy'])
             ->name('tiket.destroy')
             ->can('hapus-tiket');
+
+        Route::get('/kurs', [KursController::class, 'index']);
     });
 });
