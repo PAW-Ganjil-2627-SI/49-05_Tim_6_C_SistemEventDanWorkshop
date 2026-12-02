@@ -2,9 +2,9 @@
 
 namespace App\Providers;
 
-use App\Models\User;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate; 
+use App\Models\User;               
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,16 +19,11 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
+   public function boot(): void
     {
-        // izinkan admin & panitia kelola/tambah/edit speaker
-        Gate::define('kelola-speaker', fn (User $user) => $user->hasRole('admin', 'panitia'));
-
-        // khusus admin saja yang boleh hapus speaker
-        Gate::define('hapus-speaker', fn (User $user) => $user->hasRole('admin'));
-
-        Gate::define('hapus-tiket', function (User $user): bool {
-            return $user->hasRole('admin');
-        });
+    // Mendefinisikan Gate khusus admin
+    Gate::define('manage-pendaftaran', function (User $user) {
+        return $user->hasRole('admin');
+    });
     }
 }

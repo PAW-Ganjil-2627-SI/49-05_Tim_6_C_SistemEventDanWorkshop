@@ -7,40 +7,46 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function showLogin()
+    /**
+     * Menampilkan halaman form login.
+     */
+public function showLogin()
     {
+        // Jika user sudah login, langsung alihkan ke halaman daftar peserta
         if (Auth::check()) {
-            return Auth::user()->hasRole('petugas')
-                ? redirect()->route('tiket.daftar')
-                : redirect()->route('speaker.index');
+            return redirect()->route('pendaftaran.daftar');
         }
-
+        
         return view('auth.login');
     }
-
+    /**
+     * Memproses permintaan login dari pengguna.
+     */
     public function login(Request $request)
     {
+        // 1. Validasi input dari form
         $credentials = $request->validate([
             'username' => ['required', 'string'],
             'password' => ['required', 'string'],
         ]);
 
+        // 2. Cek kecocokan data dengan database menggunakan Auth::attempt
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            $defaultRoute = Auth::user()->hasRole('petugas')
-                ? route('tiket.daftar')
-                : route('speaker.index');
-
-            return redirect()->intended($defaultRoute)
-                ->with('success', 'Selamat datang, ' . Auth::user()->username . '!');
+            return redirect()->intended(route('pendaftaran.daftar'))
+                ->with('success', 'Selamat datang kembali, ' . Auth::user()->username . '!');
         }
 
+        // 3. Jika gagal, kembalikan ke halaman login dengan pesan error
         return back()->withErrors([
-            'username' => 'Username atau password salah.',
+            'username' => 'Username atau password yang Anda masukkan salah.',
         ])->onlyInput('username');
     }
 
+    /**
+     * Memproses logout pengguna.
+     */
     public function logout(Request $request)
     {
         Auth::logout();
@@ -48,6 +54,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('success', 'Anda berhasil logout.');
+        return redirect()->route('pendaftaran.daftar')->with('success', 'Anda telah berhasil logout.');
     }
 }
