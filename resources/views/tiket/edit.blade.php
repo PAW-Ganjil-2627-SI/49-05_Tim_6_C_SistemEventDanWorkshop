@@ -1,132 +1,76 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Event - Edit Tiket</title>
+@extends('layouts.app')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
-</head>
-<body>
+@section('title', 'Edit Tiket - Sistem Event & Workshop')
+@section('page-title', 'Edit Tiket')
 
-    <nav class="navbar navbar-dark bg-primary mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="{{ route('tiket.daftar') }}">
-                Modul Tiket & Kategori
-            </a>
+@section('sidebar-highlight')
+    <div class="bento-red-card">
+        <span class="bento-pill-white mb-3">Sedang Mengedit</span>
+        <div class="fw-bold mb-1">Tiket {{ $tiket->tipe_tiket }}</div>
+        <div class="small opacity-75">Harga: Rp {{ number_format($tiket->harga_tiket, 0, ',', '.') }} · Kuota: {{ $tiket->kuota }}</div>
+    </div>
+@endsection
 
-            <a class="btn btn-outline-light" href="{{ route('tiket.daftar') }}">
-                Kembali ke Daftar
+@section('content')
+    <div class="bento-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="h5 fw-bold mb-1">Formulir Edit Tiket</h2>
+                <div class="text-muted small">Perbarui rincian kategori tiket yang dipilih.</div>
+            </div>
+            <a href="{{ route('tiket.daftar') }}" class="btn btn-soft">
+                <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar
             </a>
         </div>
-    </nav>
 
-    <div class="container">
-        <div class="form-box">
+        @if ($errors->any())
+            <div class="alert bento-alert-danger">
+                <strong>Periksa kembali data yang diisi:</strong>
+                <ul class="mb-0 mt-1">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-            <h2 class="mb-4">Formulir Edit Tiket</h2>
+        <form action="{{ route('tiket.update', $tiket->id) }}" method="POST">
+            @csrf
+            @method('PUT')
 
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    <strong>Periksa kembali data yang diisi:</strong>
-                    <ul class="mb-0">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            <form action="{{ route('tiket.update', $tiket->id) }}" method="POST">
-
-                @csrf
-                @method('PUT')
-
-                <div class="mb-3">
-                    <label for="tipeTiket" class="form-label">
-                        Tipe Tiket
-                    </label>
-
-                    <select
-                        class="form-select"
-                        id="tipeTiket"
-                        name="tipe_tiket"
-                        required
-                    >
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="tipeTiket" class="form-label fw-semibold">Tipe Tiket</label>
+                    <select class="form-select bento-form-select" id="tipeTiket" name="tipe_tiket" required>
                         <option value="">Pilih Tipe Tiket...</option>
-
-                        <option value="Early Bird"
-                            {{ old('tipe_tiket', $tiket->tipe_tiket) == 'Early Bird' ? 'selected' : '' }}>
-                            Early Bird
-                        </option>
-
-                        <option value="VIP"
-                            {{ old('tipe_tiket', $tiket->tipe_tiket) == 'VIP' ? 'selected' : '' }}>
-                            VIP
-                        </option>
-
-                        <option value="Regular"
-                            {{ old('tipe_tiket', $tiket->tipe_tiket) == 'Regular' ? 'selected' : '' }}>
-                            Regular
-                        </option>
+                        <option value="Early Bird" {{ old('tipe_tiket', $tiket->tipe_tiket) == 'Early Bird' ? 'selected' : '' }}>Early Bird</option>
+                        <option value="VIP" {{ old('tipe_tiket', $tiket->tipe_tiket) == 'VIP' ? 'selected' : '' }}>VIP</option>
+                        <option value="Regular" {{ old('tipe_tiket', $tiket->tipe_tiket) == 'Regular' ? 'selected' : '' }}>Regular</option>
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label for="hargaTiket" class="form-label">
-                        Harga Tiket (Rp)
-                    </label>
-
-                    <input
-                        type="number"
-                        class="form-control"
-                        id="hargaTiket"
-                        name="harga_tiket"
-                        value="{{ old('harga_tiket', $tiket->harga_tiket) }}"
-                        min="0"
-                        required
-                    >
+                <div class="col-md-4">
+                    <label for="hargaTiket" class="form-label fw-semibold">Harga Tiket (Rp)</label>
+                    <input type="number" class="form-control bento-form-control" id="hargaTiket" name="harga_tiket" value="{{ old('harga_tiket', $tiket->harga_tiket) }}" min="0" required>
                 </div>
 
-                <div class="mb-3">
-                    <label for="kuotaTiket" class="form-label">
-                        Kuota
-                    </label>
-
-                    <input
-                        type="number"
-                        class="form-control"
-                        id="kuotaTiket"
-                        name="kuota"
-                        value="{{ old('kuota', $tiket->kuota) }}"
-                        min="1"
-                        required
-                    >
+                <div class="col-md-4">
+                    <label for="kuotaTiket" class="form-label fw-semibold">Kuota</label>
+                    <input type="number" class="form-control bento-form-control" id="kuotaTiket" name="kuota" value="{{ old('kuota', $tiket->kuota) }}" min="1" required>
                 </div>
 
-                <div class="mb-3">
-                    <label for="fasilitasBenefit" class="form-label">
-                        Fasilitas Benefit
-                    </label>
-
-                    <textarea
-                        class="form-control"
-                        id="fasilitasBenefit"
-                        name="fasilitas"
-                        rows="3"
-                        required
-                    >{{ old('fasilitas', $tiket->fasilitas) }}</textarea>
+                <div class="col-12">
+                    <label for="fasilitasBenefit" class="form-label fw-semibold">Fasilitas Benefit</label>
+                    <textarea class="form-control bento-form-control" id="fasilitasBenefit" name="fasilitas" rows="3" required>{{ old('fasilitas', $tiket->fasilitas) }}</textarea>
                 </div>
+            </div>
 
-                <button type="submit" class="btn btn-warning w-100">
-                    Simpan Perubahan Tiket
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-coral">
+                    <i class="bi bi-check2-circle me-1"></i> Simpan Perubahan Tiket
                 </button>
-
-            </form>
-
-        </div>
+                <a href="{{ route('tiket.daftar') }}" class="btn btn-soft">Batal</a>
+            </div>
+        </form>
     </div>
-
-</body>
-</html>
+@endsection
