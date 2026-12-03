@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CuacaController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\TiketController;
 use Illuminate\Support\Facades\DB;
@@ -10,10 +13,15 @@ use App\Http\Controllers\SpeakerExternalController;
 
 Route::get('/external', [SpeakerExternalController::class, 'index']);
 
-// Publik: boleh dibuka tanpa login (melihat daftar speaker & tiket)
-Route::get('/', [SpeakerController::class, 'index'])->name('home');
+// Publik: boleh dibuka tanpa login (melihat daftar event, speaker, tiket, biodata & cuaca)
+Route::get('/', [EventController::class, 'index'])->name('home');
+Route::get('/event', [EventController::class, 'index'])->name('event.index');
+Route::get('/cuaca', [CuacaController::class, 'index'])->name('cuaca.index');
 Route::get('/daftar-speaker', [SpeakerController::class, 'index'])->name('speaker.index');
 Route::get('/tiket', [TiketController::class, 'daftar'])->name('tiket.daftar');
+Route::get('/daftar-biodata', [PendaftaranController::class, 'daftar'])->name('pendaftaran.daftar');
+Route::get('/daftar-biodata/tambah', [PendaftaranController::class, 'tambah'])->name('pendaftaran.tambah');
+Route::post('/daftar-biodata', [PendaftaranController::class, 'store'])->name('pendaftaran.store');
 
 Route::get('/tes-koneksi', function () {
     try {
@@ -33,6 +41,29 @@ Route::middleware('guest')->group(function () {
 // Hanya untuk yang SUDAH login
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Dibatasi berdasarkan peran & Policy (admin & panitia: tambah & edit/update event)
+    Route::middleware('role:admin,panitia')->group(function () {
+        Route::get('/event/tambah', [EventController::class, 'create'])
+            ->can('create', \App\Models\Event::class)
+            ->name('event.create');
+        Route::post('/event', [EventController::class, 'store'])
+            ->can('create', \App\Models\Event::class)
+            ->name('event.store');
+
+        Route::get('/event/{event}/edit', [EventController::class, 'edit'])
+            ->can('update', 'event')
+            ->name('event.edit');
+        Route::put('/event/{event}', [EventController::class, 'update'])
+            ->can('update', 'event')
+            ->name('event.update');
+    });
+
+    // Khusus admin: hapus data event
+    Route::delete('/event/{event}', [EventController::class, 'destroy'])
+        ->can('delete', 'event')
+        ->name('event.destroy')
+        ->middleware('role:admin');
 
     // Dibatasi berdasarkan peran & Policy (admin & panitia: tambah & edit/update speaker)
     Route::middleware('role:admin,panitia')->group(function () {
@@ -73,5 +104,18 @@ Route::middleware('auth')->group(function () {
             ->can('hapus-tiket');
 
         Route::get('/kurs', [KursController::class, 'index']);
+    });
+
+    // Khusus admin: edit & hapus biodata peserta (modul Raihan)
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/daftar-biodata/{pendaftaran}/edit', [PendaftaranController::class, 'edit'])
+            ->name('pendaftaran.edit')
+            ->can('update', 'pendaftaran');
+        Route::put('/daftar-biodata/{pendaftaran}', [PendaftaranController::class, 'update'])
+            ->name('pendaftaran.update')
+            ->can('update', 'pendaftaran');
+        Route::delete('/daftar-biodata/{pendaftaran}', [PendaftaranController::class, 'destroy'])
+            ->name('pendaftaran.destroy')
+            ->can('delete', 'pendaftaran');
     });
 });

@@ -12,7 +12,7 @@ class AuthController extends Controller
         if (Auth::check()) {
             return Auth::user()->hasRole('petugas')
                 ? redirect()->route('tiket.daftar')
-                : redirect()->route('speaker.index');
+                : redirect()->route('event.index');
         }
 
         return view('auth.login');
@@ -30,7 +30,7 @@ class AuthController extends Controller
 
             $defaultRoute = Auth::user()->hasRole('petugas')
                 ? route('tiket.daftar')
-                : route('speaker.index');
+                : route('event.index');
 
             return redirect()->intended($defaultRoute)
                 ->with('success', 'Selamat datang, ' . Auth::user()->username . '!');

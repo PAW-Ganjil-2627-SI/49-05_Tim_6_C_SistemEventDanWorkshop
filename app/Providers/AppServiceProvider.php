@@ -30,5 +30,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('hapus-tiket', function (User $user): bool {
             return $user->hasRole('admin');
         });
+
+        Gate::define('manage-pendaftaran', function (User $user): bool {
+            return $user->hasRole('admin');
+        });
     }
 }

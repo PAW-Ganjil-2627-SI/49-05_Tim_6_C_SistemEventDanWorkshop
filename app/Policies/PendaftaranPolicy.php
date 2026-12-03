@@ -12,7 +12,6 @@ class PendaftaranPolicy
      */
     public function update(User $user, ?Pendaftaran $pendaftaran = null): bool
     {
-        // Hanya admin yang diizinkan mengedit
         return $user->hasRole('admin');
     }
 
@@ -21,7 +20,6 @@ class PendaftaranPolicy
      */
     public function delete(User $user, ?Pendaftaran $pendaftaran = null): bool
     {
-        // Hanya admin yang diizinkan menghapus
         return $user->hasRole('admin');
     }
 }
