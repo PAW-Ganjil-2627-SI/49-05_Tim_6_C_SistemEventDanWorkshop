@@ -32,7 +32,7 @@
     
     <nav class="navbar navbar-expand-lg navbar-slate shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">SpeakerHub</a>
+            <a class="navbar-brand fw-bold" href="#">Event & Workshop</a>
             <div class="collapse navbar-collapse">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">

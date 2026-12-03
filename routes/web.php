@@ -5,7 +5,13 @@ use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\TiketController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+<<<<<<< HEAD
 use App\Http\Controllers\KursController;
+=======
+use App\Http\Controllers\SpeakerExternalController;
+
+Route::get('/external', [SpeakerExternalController::class, 'index']);
+>>>>>>> e7df9a731877d0843069bab1dc9372716d77f547
 
 // Publik: boleh dibuka tanpa login (melihat daftar speaker & tiket)
 Route::get('/', [SpeakerController::class, 'index'])->name('home');
