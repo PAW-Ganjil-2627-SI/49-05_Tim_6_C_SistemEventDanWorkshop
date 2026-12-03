@@ -1,20 +1,23 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CuacaEventController;
+use App\Http\Controllers\CuacaController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\TiketController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\CuacaController;
 
-// Publik: boleh dibuka tanpa login (melihat daftar event, speaker & tiket)
+// Publik: boleh dibuka tanpa login (melihat daftar event, speaker, tiket, biodata & cuaca)
 Route::get('/', [EventController::class, 'index'])->name('home');
 Route::get('/event', [EventController::class, 'index'])->name('event.index');
-Route::get('/cuaca-event', [CuacaEventController::class, 'index'])->name('cuaca.event');
+Route::get('/cuaca', [CuacaController::class, 'index'])->name('cuaca.index');
 Route::get('/daftar-speaker', [SpeakerController::class, 'index'])->name('speaker.index');
 Route::get('/tiket', [TiketController::class, 'daftar'])->name('tiket.daftar');
+Route::get('/daftar-biodata', [PendaftaranController::class, 'daftar'])->name('pendaftaran.daftar');
+Route::get('/daftar-biodata/tambah', [PendaftaranController::class, 'tambah'])->name('pendaftaran.tambah');
+Route::post('/daftar-biodata', [PendaftaranController::class, 'store'])->name('pendaftaran.store');
 
 Route::get('/tes-koneksi', function () {
     try {
@@ -24,9 +27,6 @@ Route::get('/tes-koneksi', function () {
         return 'DB gagal connect: ' . $e->getMessage();
     }
 })->withoutMiddleware('web');
-
-//biar bisa login tanpa authenticator
-Route::get('/cuaca', [CuacaController::class, 'index']);
 
 // Hanya untuk yang BELUM login (halaman login)
 Route::middleware('guest')->group(function () {
@@ -98,5 +98,18 @@ Route::middleware('auth')->group(function () {
         Route::delete('/tiket/{id}', [TiketController::class, 'destroy'])
             ->name('tiket.destroy')
             ->can('hapus-tiket');
+    });
+
+    // Khusus admin: edit & hapus biodata peserta (modul Raihan)
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/daftar-biodata/{pendaftaran}/edit', [PendaftaranController::class, 'edit'])
+            ->name('pendaftaran.edit')
+            ->can('update', 'pendaftaran');
+        Route::put('/daftar-biodata/{pendaftaran}', [PendaftaranController::class, 'update'])
+            ->name('pendaftaran.update')
+            ->can('update', 'pendaftaran');
+        Route::delete('/daftar-biodata/{pendaftaran}', [PendaftaranController::class, 'destroy'])
+            ->name('pendaftaran.destroy')
+            ->can('delete', 'pendaftaran');
     });
 });

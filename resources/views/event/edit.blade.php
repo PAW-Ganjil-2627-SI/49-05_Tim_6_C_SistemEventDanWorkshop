@@ -1,112 +1,110 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Event &amp; Workshop - Edit Master Event</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
+@extends('layouts.app')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('event.index') }}">
-                Sistem Event &amp; Workshop
-            </a>
+@section('title', 'Edit Master Event - Sistem Event & Workshop')
+@section('page-title', 'Edit Master Event')
 
-            <div class="navbar-nav ms-auto flex-row gap-3">
-                <a class="nav-link" href="{{ route('event.index') }}">Daftar Event</a>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container pb-5">
-        <div class="card shadow-sm border-0">
-            <div class="card-body p-4">
-
-                <h3 class="text-primary fw-bold mb-4">Formulir Edit Master Event</h3>
-
-                @if ($errors->any())
-                    <div class="alert alert-danger">
-                        <strong>Periksa kembali data yang diisi:</strong>
-                        <ul class="mb-0">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
-                <form action="{{ route('event.update', $event->id) }}" method="POST">
-                    @csrf
-                    @method('PUT')
-
-                    <div class="mb-3">
-                        <label for="judul_event" class="form-label fw-semibold">Judul Event</label>
-                        <input
-                            type="text"
-                            class="form-control"
-                            id="judul_event"
-                            name="judul_event"
-                            value="{{ old('judul_event', $event->judul_event) }}"
-                            required
-                        >
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="deskripsi" class="form-label fw-semibold">Deskripsi Event</label>
-                        <textarea
-                            class="form-control"
-                            id="deskripsi"
-                            name="deskripsi"
-                            rows="3"
-                            required
-                        >{{ old('deskripsi', $event->deskripsi) }}</textarea>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="kategori" class="form-label fw-semibold">Kategori Event</label>
-                        <select class="form-select" id="kategori" name="kategori" required>
-                            <option value="">Pilih Kategori...</option>
-                            @foreach (['Pengembangan Diri', 'Bisnis', 'Teknologi', 'Desain', 'Lainnya'] as $kat)
-                                <option value="{{ $kat }}" {{ old('kategori', $event->kategori) == $kat ? 'selected' : '' }}>
-                                    {{ $kat }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="silabus" class="form-label fw-semibold">Silabus Materi</label>
-                        <textarea
-                            class="form-control"
-                            id="silabus"
-                            name="silabus"
-                            rows="3"
-                            required
-                        >{{ old('silabus', $event->silabus) }}</textarea>
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="durasi_sesi" class="form-label fw-semibold">Durasi Sesi (Menit)</label>
-                        <input
-                            type="number"
-                            class="form-control"
-                            id="durasi_sesi"
-                            name="durasi_sesi"
-                            value="{{ old('durasi_sesi', $event->durasi_sesi) }}"
-                            min="1"
-                            required
-                        >
-                    </div>
-
-                    <button type="submit" class="btn btn-warning">Simpan Perubahan</button>
-                    <a href="{{ route('event.index') }}" class="btn btn-secondary">Batal</a>
-                </form>
-
-            </div>
-        </div>
+@section('sidebar-highlight')
+    <div class="bento-red-card">
+        <span class="bento-pill-white mb-3">Sedang Mengedit</span>
+        <div class="fw-bold mb-1">{{ $event->judul_event }}</div>
+        <div class="small opacity-75">Kategori: {{ $event->kategori }} ({{ $event->durasi_sesi }} Menit)</div>
     </div>
+@endsection
 
-</body>
-</html>
+@section('content')
+    <div class="bento-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="h5 fw-bold mb-1">Formulir Edit Master Event</h2>
+                <div class="text-muted small">Perbarui informasi event yang dipilih.</div>
+            </div>
+            <a href="{{ route('event.index') }}" class="btn btn-soft">
+                <i class="bi bi-arrow-left me-1"></i> Kembali
+            </a>
+        </div>
+
+        @if ($errors->any())
+            <div class="alert bento-alert-danger">
+                <strong>Periksa kembali data yang diisi:</strong>
+                <ul class="mb-0 mt-1">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('event.update', $event->id) }}" method="POST">
+            @csrf
+            @method('PUT')
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label for="judul_event" class="form-label fw-semibold">Judul Event</label>
+                    <input
+                        type="text"
+                        class="form-control bento-form-control"
+                        id="judul_event"
+                        name="judul_event"
+                        value="{{ old('judul_event', $event->judul_event) }}"
+                        required
+                    >
+                </div>
+
+                <div class="col-md-4">
+                    <label for="kategori" class="form-label fw-semibold">Kategori Event</label>
+                    <select class="form-select bento-form-select" id="kategori" name="kategori" required>
+                        <option value="">Pilih Kategori...</option>
+                        @foreach (['Pengembangan Diri', 'Bisnis', 'Teknologi', 'Desain', 'Lainnya'] as $kat)
+                            <option value="{{ $kat }}" {{ old('kategori', $event->kategori) == $kat ? 'selected' : '' }}>
+                                {{ $kat }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label for="deskripsi" class="form-label fw-semibold">Deskripsi Event</label>
+                    <textarea
+                        class="form-control bento-form-control"
+                        id="deskripsi"
+                        name="deskripsi"
+                        rows="3"
+                        required
+                    >{{ old('deskripsi', $event->deskripsi) }}</textarea>
+                </div>
+
+                <div class="col-12">
+                    <label for="silabus" class="form-label fw-semibold">Silabus Materi</label>
+                    <textarea
+                        class="form-control bento-form-control"
+                        id="silabus"
+                        name="silabus"
+                        rows="3"
+                        required
+                    >{{ old('silabus', $event->silabus) }}</textarea>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="durasi_sesi" class="form-label fw-semibold">Durasi Sesi (Menit)</label>
+                    <input
+                        type="number"
+                        class="form-control bento-form-control"
+                        id="durasi_sesi"
+                        name="durasi_sesi"
+                        value="{{ old('durasi_sesi', $event->durasi_sesi) }}"
+                        min="1"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-coral">
+                    <i class="bi bi-check2-circle me-1"></i> Simpan Perubahan
+                </button>
+                <a href="{{ route('event.index') }}" class="btn btn-soft">Batal</a>
+            </div>
+        </form>
+    </div>
+@endsection
