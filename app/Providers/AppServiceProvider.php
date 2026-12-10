@@ -21,11 +21,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // izinkan admin & panitia kelola/tambah/edit speaker
-        Gate::define('kelola-speaker', fn (User $user) => $user->hasRole('admin', 'panitia'));
+        // Izinkan admin & panitia kelola/tambah/edit speaker
+        Gate::define('kelola-speaker', function (User $user): bool {
+            return $user->hasRole('admin') || $user->hasRole('panitia');
+        });
 
-        // khusus admin saja yang boleh hapus speaker
-        Gate::define('hapus-speaker', fn (User $user) => $user->hasRole('admin'));
+        // Khusus admin saja yang boleh hapus speaker
+        Gate::define('hapus-speaker', function (User $user): bool {
+            return $user->hasRole('admin');
+        });
 
         Gate::define('hapus-tiket', function (User $user): bool {
             return $user->hasRole('admin');
