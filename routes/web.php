@@ -116,3 +116,7 @@ Route::middleware('auth')->group(function () {
             ->can('delete', 'pendaftaran');
     });
 });
+
+Route::get('/api/events', function () {
+    return \App\Models\Event::all();
+});
