@@ -116,3 +116,8 @@ Route::middleware('auth')->group(function () {
             ->can('delete', 'pendaftaran');
     });
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/speaker', function () {
+    return \App\Models\Speaker::all();
+});
