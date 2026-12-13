@@ -115,4 +115,8 @@ Route::middleware('auth')->group(function () {
             ->name('pendaftaran.destroy')
             ->can('delete', 'pendaftaran');
     });
+    // Endpoint API untuk praktikum deployment
+    Route::get('/api/peserta', function () {
+    return \App\Models\Pendaftaran::all();
+    });
 });

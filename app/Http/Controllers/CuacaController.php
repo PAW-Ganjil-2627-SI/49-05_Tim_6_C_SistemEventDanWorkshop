@@ -9,11 +9,26 @@ class CuacaController extends Controller
 {
     public function index()
     {
-        $response = Http::get('https://api.bmkg.go.id/publik/prakiraan-cuaca', [
+        $response = Http::withHeaders([
+            'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+            'Accept' => 'application/json',
+        ])->withOptions([
+            'curl' => [
+                // Ganti IP di bawah jika nslookup api.bmkg.go.id menghasilkan IPv4 berbeda
+                CURLOPT_RESOLVE => ['api.bmkg.go.id:443:172.66.159.70'],
+            ],
+        ])->withoutVerifying()->timeout(30)->get('https://api.bmkg.go.id/publik/prakiraan-cuaca', [
             'adm4' => '32.04.12.2005',
         ]);
 
         $json = $response->json();
+
+        if (!$json) {
+            dd([
+                'status' => $response->status(),
+                'body' => $response->body(),
+            ]);
+        }
 
         // Data tunggal (lokasi)
         $lokasi = $json['lokasi']['desa'] . ', ' . $json['lokasi']['kecamatan'] . ', ' . $json['lokasi']['kotkab'];
