@@ -20,7 +20,6 @@
     <div class="navbar">
         <strong>Sistem Pengelolaan Event & Workshop - Tiket & Kategori</strong>
         <div>
-            <a href="/daftar-speaker">Modul Speaker</a>
             <a href="/tiket">Kembali ke Daftar Tiket</a>
         </div>
     </div>

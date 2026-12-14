@@ -32,6 +32,13 @@ Route::get('/tes-koneksi', function () {
     }
 })->withoutMiddleware('web');
 
+Route::get('/api/status', function () {
+    return response()->json([
+        'status' => 'ok',
+        'app' => 'Sistem Event & Workshop',
+    ]);
+});
+
 // Hanya untuk yang BELUM login (halaman login)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
